@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#020305">
+  <title>MagSpin · Magnus-effect Wind Turbine</title>
+  <meta name="description" content="MagSpin — Catch the breeze. Power the city. Team story and interactive rotor head model.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/css/auroalis.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/project.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/studio.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/replay.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/chapters.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/night.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/background.css?v=1.16.0">
+  <link rel="stylesheet" href="./assets/css/product.css?v=1.16.0">
+  <script defer src="./assets/js/chapters.js?v=1.16.0"></script>
+  <script defer src="./assets/js/simulation-data.js?v=1.16.0"></script>
+  <script defer src="./assets/js/replay.js?v=1.16.0"></script>
+  <script defer src="./assets/js/simulation-timeline.js?v=1.16.0"></script>
+  <script defer src="./assets/js/aurora.js?v=1.16.0"></script>
+  <script defer src="./assets/js/hero.js?v=1.16.0"></script>
+  <script defer src="./assets/js/three-support.js?v=1.16.0"></script>
+  <script defer src="./assets/js/airflow.js?v=1.16.0"></script>
+  <script defer src="./assets/js/motion-trace.js?v=1.16.0"></script>
+  <script defer src="./assets/js/wind-volume.js?v=1.16.0"></script>
+  <script defer src="./assets/js/studio-view.js?v=1.16.0"></script>
+  <script defer src="./assets/js/model.js?v=1.16.0"></script>
+</head>
+<body class="home-page font-sans antialiased">
+  <a class="skip" href="#story">Skip to our story</a>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="wordmark" href="#top" aria-label="MagSpin home">MagSpin</a>
+      <nav class="toplinks" aria-label="Main navigation">
+        <a href="#background">Background</a>
+        <a href="#product">Product</a>
+        <a href="#model">Research</a>
+        <a href="#story">Story</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="top" aria-labelledby="hero-title">
+      <div class="home-hero relative w-full overflow-hidden text-white">
+        <canvas id="hero-canvas" class="absolute inset-0 block h-full w-full" aria-hidden="true"></canvas>
+        <canvas id="hero-rotor" class="absolute inset-0 block h-full w-full" aria-hidden="true"></canvas>
+        <div class="hero-inner relative z-10 mx-auto flex w-full max-w-[1200px] flex-col">
+          <header class="topbar">
+            <a class="wordmark" href="#top" aria-label="MagSpin home" lang="en">
+              <span class="hero-emblem" aria-hidden="true"></span>MagSpin
+            </a>
+            <nav class="toplinks" aria-label="Main navigation">
+              <a href="#background" lang="en">Background</a><a href="#product" lang="en">Product</a><a href="#model" lang="en">Research</a><a href="#story" lang="en">Story</a><a href="#brand" lang="en">Brand</a>
+            </nav>
+          </header>
+          <div class="hero-words mt-auto grid grid-cols-1 md:grid-cols-[2fr_1fr]">
+            <div>
+              <h1 id="hero-title" lang="en">Catch the breeze.<br><em>Power the city.</em></h1>
+            </div>
+            <div class="hero-aside">
+              <a class="hero-cta" href="#story-text">Our story</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" aria-labelledby="background-title">
+      <canvas id="city-aurora" aria-hidden="true"></canvas>
+      <div class="city-layout">
+        <div class="city-photos" role="group" aria-label="Urban landscapes in Shanghai and Houston">
+          <figure>
+            <img src="./assets/cities/pudong.jpg" alt="The Oriental Pearl Tower and Pudong skyline across the Huangpu River at sunset" width="1200" height="800" decoding="async">
+            </figure>
+          <figure>
+            <img src="./assets/cities/sam-houston-tollway.jpg" alt="Layers of freeway ramps at the intersection of Interstate 10 and Sam Houston Tollway" width="1200" height="1500" decoding="async">
+            </figure>
+          <figure>
+            <img src="./assets/cities/lujiazui.jpg" alt="A tree-lined road between glass towers in Lujiazui" width="1200" height="1639" decoding="async">
+            </figure>
+          <figure>
+            <img src="./assets/cities/downtown-houston.jpg" alt="Office towers and traffic lights in downtown Houston at dusk" width="1200" height="674" decoding="async">
+            </figure>
+        </div>
+        <div class="city-text">
+          <h2 id="background-title">Wind in the <em>city.</em></h2>
+          <p>In September 2023, the <a href="https://www.nyc.gov/assets/climate/downloads/pdfs/PowerUp_ResearchandFindings-Memo_In-City-Wind.pdf#page=8" target="_blank" rel="noopener"><em>PowerUp NYC study</em></a> estimated that wind turbines on all eligible high-rise rooftops in New York City could generate 53–299 GWh a year, about <span class="city-share">0.10–0.57%</span> of the electricity the city uses in a typical year.</p>
+          <p>MagSpin adjusts the torque of its three motors to capture changing winds. In experiments, it outperformed all conventional turbines under the same conditions, delivering <strong>1.58 times more net energy</strong> overall. It also performs better in low-wind conditions, which means turbines can be installed closer to the ground, greatly <strong>reducing installation and maintenance costs</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="product" aria-labelledby="product-name">
+      <div class="product-layout">
+        <div class="product-copy">
+          <h2 id="product-name">Mag<em>Spin</em></h2>
+          <p>Three cylinders surround the curved blades on a vertical shaft. Upper and lower arms hold the cylinders evenly spaced around the rotor.</p>
+          <p>Each cylinder has its own motor. As the cylinders spin, the wind creates lift that helps turn the entire rotor and drive the generator below.</p>
+        </div>
+        <video autoplay muted loop playsinline preload="auto" width="1160" height="960"
+               poster="./assets/videos/magspin-product.webp" src="./assets/videos/magspin-product.webm"
+               aria-label="MagSpin prototype rotating around its vertical shaft"></video>
+      </div>
+    </section>
+
+    <section id="model" data-module="model" class="paper-wrap inline-model" aria-labelledby="simulation-title">
+      <div class="content-panel model-panel">
+        <div id="track" class="in-track">
+          <div id="stage" class="in-stage">
+            <div class="panel-inner in-layout" id="simulations">
+              <div class="replay-head">
+                <h2 id="simulation-title">Research</h2>
+                <div class="run-wind" aria-label="Wind speed">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></svg>
+                  <span id="run-wind">3.00 m/s</span>
+                </div>
+              </div>
+              <div class="replay-grid">
+              <div class="in-instrument" role="group" aria-label="Rotor head 3D preview">
+                <div id="viewport" class="in-viewport" data-renderer="poster">
+                  <div class="in-light-field" aria-hidden="true"></div>
+                  <div class="in-floor" aria-hidden="true">
+                    <svg viewBox="-310 -68 620 136" focusable="false">
+                      <defs>
+                        <linearGradient id="dial-rim" x2="0" y2="1">
+                          <stop stop-color="#fff" stop-opacity="0"/>
+                          <stop offset=".55" stop-color="#7baaa5"/>
+                          <stop offset="1" stop-color="#4b9189"/>
+                        </linearGradient>
+                        <linearGradient id="dial-light" x2="0" y2="1">
+                          <stop stop-color="#97c7c0" stop-opacity=".12"/>
+                          <stop offset=".6" stop-color="#fff" stop-opacity=".28"/>
+                          <stop offset="1" stop-color="#f5fffc" stop-opacity=".5"/>
+                        </linearGradient>
+                      </defs>
+                      <ellipse rx="308" ry="66" stroke="url(#dial-rim)" opacity=".47"/>
+                      <path d="M-302 0a302 62 0 1 0 604 0 302 62 0 1 0-604 0 M-266 -3a266 52 0 1 0 532 0 266 52 0 1 0-532 0"
+                            fill-rule="evenodd" fill="url(#dial-light)" stroke-opacity=".32"/>
+                      <ellipse rx="301" ry="61" stroke="#fff" stroke-width="1.5" opacity=".85"/>
+                      <g transform="translate(0 -1) scale(1 .201)" stroke-linecap="butt">
+                        <circle r="283" pathLength="120" stroke-width="10" stroke-dasharray=".1 .9" stroke-dashoffset=".05" opacity=".62"/>
+                        <circle r="285" pathLength="24" stroke-width="19" stroke-dasharray=".035 .965" stroke-dashoffset=".0175"/>
+                        <circle r="285" pathLength="4" stroke-width="26" stroke-dasharray=".011 .989" stroke-dashoffset=".0055" stroke="#007965"/>
+                      </g>
+                      <ellipse rx="263" ry="51" cy="-3" pathLength="4" stroke-width="2" stroke-dasharray=".25 .75" stroke-dashoffset=".125" stroke="#108a79"/>
+                    </svg>
+                  </div>
+                  <div id="posters" class="in-posters" role="img" aria-label="Rotor head close-up: three metallic cylinders surrounding the central blades">
+                    <img id="p-head" src="./assets/plates/rotor-detail.webp?v=20261214-optics-7" alt="" width="1280" height="1280" loading="lazy">
+                  </div>
+                  <canvas id="model-canvas" aria-label="Interactive 3D rotor head. Drag to rotate, use the left and right arrow keys to turn, and plus or minus to zoom." tabindex="-1"></canvas>
+                  <div id="scan-beam" aria-hidden="true" hidden></div>
+                </div>
+                <noscript>Enable JavaScript to play the simulation.</noscript>
+              </div>
+              <div class="run-charts" role="group" aria-label="Synchronized simulation charts">
+                  <figure class="run-chart energy-chart">
+                    <figcaption>Net energy</figcaption>
+                    <div class="run-legend">
+                      <span>RL control <b id="energy-value"></b></span>
+                      <span><em id="baseline-label">Lift disabled</em> <b id="base-reading"></b></span>
+                    </div>
+                    <canvas id="plot-energy" role="img" aria-label="Net energy over 100 seconds"></canvas>
+                  </figure>
+                  <figure class="run-chart">
+                    <figcaption><span>Motor 1 torque</span><span class="run-value"><b id="t1-value">0.000</b> N·m</span></figcaption>
+                    <canvas id="plot-t1" role="img" aria-label="Motor 1 torque over 100 seconds"></canvas>
+                  </figure>
+                  <p class="simulation-copy">Our turbine uses the <strong>Magnus effect</strong> to generate lift. In our MATLAB and Simulink model, we used <strong>reinforcement learning</strong> to train a controller to adjust torque across all three motors. We aim to <strong>deploy the best-performing policy on the turbine</strong>.</p>
+                  <figure class="run-chart">
+                    <figcaption><span>Motor 2 torque</span><span class="run-value"><b id="t2-value">0.000</b> N·m</span></figcaption>
+                    <canvas id="plot-t2" role="img" aria-label="Motor 2 torque over 100 seconds"></canvas>
+                  </figure>
+                  <figure class="run-chart">
+                    <figcaption><span>Motor 3 torque</span><span class="run-value"><b id="t3-value">0.000</b> N·m</span></figcaption>
+                    <canvas id="plot-t3" role="img" aria-label="Motor 3 torque over 100 seconds"></canvas>
+                  </figure>
+              </div>
+              </div>
+              <p id="run-error" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" data-module="story" aria-labelledby="story-title">
+      <div id="story-text" class="paper-wrap"><div class="content-panel"><div class="panel-inner story-spread">
+        <div class="margin-title story-heading">
+          <div id="brand" class="brand-lockup" role="region" aria-label="Brand">
+            <img src="./assets/brand/magspin-logo.webp" alt="MagSpin logo" width="1254" height="1254" loading="lazy" decoding="async">
+          </div>
+          <h2 id="story-title" class="editorial-title" lang="en">Story</h2>
+        </div>
+        <iframe class="story-video" title="MagSpin team story"
+                src="https://player.bilibili.com/player.html?bvid=BV1iWyNzMELX&amp;p=1&amp;autoplay=0&amp;danmaku=0&amp;poster=1"
+                loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div></div></div>
+    </section>
+
+    <section id="team" class="paper-wrap" aria-labelledby="team-title">
+      <div class="content-panel team-panel">
+        <div class="panel-inner">
+          <div class="team-heading">
+            <div><h2 id="team-title" lang="en">Four executives,<br><em>one complete skill set.</em></h2></div>
+            <p class="team-lead" lang="en">From idea to product, we cover every step of the journey</p>
+          </div>
+          <div class="team-grid" lang="en">
+            <article class="team-member" aria-labelledby="brookey-name">
+              <div class="team-portrait"><span class="team-role" aria-label="CEO">CEO</span><img src="./assets/team/brookey-wu.webp?v=20261207-white-1" alt="Brookey Wu" width="1400" height="933" loading="lazy" decoding="async"></div>
+              <div class="team-info">
+                <p class="team-position">Founder &amp; Chief Executive Officer</p>
+                <h3 id="brookey-name">Brookey Wu</h3>
+                <p class="team-bio">As the CEO of MagSpin, I set our strategic direction, align the engineering, marketing and finance teams, and represent the company to investors and partners to ensure our product reaches the market and scales.</p>
+                <ul class="team-tags" aria-label="Areas of focus"><li>Strategy</li><li>Partnerships</li></ul>
+              </div>
+            </article>
+            <article class="team-member" aria-labelledby="henry-name">
+              <div class="team-portrait"><span class="team-role" aria-label="CTO">CTO</span><img src="./assets/team/shuyi-liu.webp?v=20261207-white-1" alt="Henry Liu" width="1400" height="939" loading="lazy" decoding="async"></div>
+              <div class="team-info">
+                <p class="team-position">Chief Technology Officer</p>
+                <h3 id="henry-name">Henry Liu</h3>
+                <p class="team-bio">As the CTO of MagSpin, I lead rotor design, run aerodynamic simulations and test prototypes to improve our turbine’s performance in weak, shifting urban winds.</p>
+                <ul class="team-tags" aria-label="Areas of focus"><li>Rotor Design</li><li>Testing</li></ul>
+              </div>
+            </article>
+            <article class="team-member" aria-labelledby="lucas-name">
+              <div class="team-portrait"><span class="team-role" aria-label="CDO">CDO</span><img src="./assets/team/lucas-liang.webp?v=20261207-white-1" alt="Lucas Liang" width="998" height="1400" loading="lazy" decoding="async"></div>
+              <div class="team-info">
+                <p class="team-position">Chief Design Officer</p>
+                <h3 id="lucas-name">Lucas Liang</h3>
+                <p class="team-bio">As the CDO of MagSpin, I oversee brand identity, website design, product experience and UI layout to shape a clear, consistent and user-friendly image for our project.</p>
+                <ul class="team-tags" aria-label="Areas of focus"><li>Brand</li><li>Web &amp; UI</li></ul>
+              </div>
+            </article>
+            <article class="team-member" aria-labelledby="cindy-name">
+              <div class="team-portrait"><span class="team-role" aria-label="CBO">CBO</span><img src="./assets/team/chenxi-hu.webp?v=20261207-white-1" alt="Cindy Hu" width="1050" height="1400" loading="lazy" decoding="async"></div>
+              <div class="team-info">
+                <p class="team-position">Chief Business Officer</p>
+                <h3 id="cindy-name">Cindy Hu</h3>
+                <p class="team-bio">As the CBO of MagSpin, I oversee financial planning, pricing strategies, revenue projections, and fundraising to ensure our project's commercial viability.</p>
+                <ul class="team-tags" aria-label="Areas of focus"><li>Finance</li><li>Fundraising</li></ul>
+              </div>
+            </article>
+          </div>
+          <blockquote class="team-quote" lang="en"><p>“One person can move fast. A complete team goes far.”</p></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="paper-wrap" aria-labelledby="contact-title">
+      <div class="content-panel contact-panel">
+        <div class="panel-inner">
+          <h2 id="contact-title" class="editorial-title">Contact <em>Us</em></h2>
+          <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+            <symbol id="contact-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.8 6.1a2 2 0 0 0 2.4 0L21 6"/></symbol>
+            <symbol id="contact-phone" viewBox="0 0 24 24"><path d="M8.6 3.4a1.8 1.8 0 0 0-2-.9L4 3.1a2.1 2.1 0 0 0-1.6 2.2 18 18 0 0 0 16.3 16.3 2.1 2.1 0 0 0 2.2-1.6l.6-2.6a1.8 1.8 0 0 0-.9-2l-3.7-1.7a1.7 1.7 0 0 0-2 .4l-1.5 1.7a13.8 13.8 0 0 1-5.2-5.2l1.7-1.5a1.7 1.7 0 0 0 .4-2z"/></symbol>
+          </svg>
+          <ul class="contact-grid" role="list">
+            <li>
+              <h3>Brookey Wu</h3>
+              <a href="mailto:3968726113@qq.com"><svg aria-hidden="true"><use href="#contact-email"/></svg>3968726113@qq.com</a>
+              <a href="tel:18218635940"><svg aria-hidden="true"><use href="#contact-phone"/></svg>18218635940</a>
+            </li>
+            <li>
+              <h3>Lucas Liang</h3>
+              <a href="mailto:lst20101025@gmail.com"><svg aria-hidden="true"><use href="#contact-email"/></svg>lst20101025@gmail.com</a>
+              <a href="tel:18029201053"><svg aria-hidden="true"><use href="#contact-phone"/></svg>18029201053</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <footer><div class="footer-panel"><div class="panel-inner footer-row"><a class="wordmark" href="#top" lang="en">MagSpin</a><a href="#top">Back to top</a></div></div></footer>
+    </section>
+  </main>
+</body>
+</html>
