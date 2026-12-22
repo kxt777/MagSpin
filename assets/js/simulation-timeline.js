@@ -3,7 +3,9 @@
   const $ = id => document.getElementById(id);
   const root = $('simulations');
   if (!root) return;
-  const clock = window.MagSpinData?.random?.length && window.MagSpinClock?.create(window.MagSpinData);
+  const lab = window.MagSpinLab?.connect();
+  const data = lab ? lab.data : window.MagSpinData;
+  const clock = data?.random?.length && window.MagSpinClock?.create(data);
   if (!clock) {
     $('run-error').hidden = false;
     $('run-error').textContent = 'Simulation data unavailable. Reload to try again.';
@@ -43,8 +45,10 @@
     const small = w < 200;
     const left = small ? 29 : 33, right = w - (small ? 15 : 19);
     const top = 10, bottom = h-21;
-    const high = index ? .30 : Math.max(1.5,Math.ceil(Math.max(...trace.net_J,...trace.reference)*2)/2);
-    const low = index ? -.30 : -.5;
+    const peak = index ? 0 : Math.max(...trace.net_J,...trace.reference);
+    const interval = lab && peak>3 ? (peak>5 ? 1.5 : 1) : .5;
+    const high = index ? .30 : Math.max(1.5,Math.ceil(peak/interval)*interval);
+    const low = index ? -.30 : -interval;
     const x = pos => left + pos/(trace.net_J.length-1)*(right-left);
     const y = value => bottom - (value-low)/(high-low)*(bottom-top);
     g.fillStyle = '#586e69';
@@ -60,7 +64,7 @@
       g.fillText(t===100?'100 s':String(t),at,bottom+13);
     }
     g.textAlign = 'right';
-    const steps = index ? 4 : Math.round((high-low)*2);
+    const steps = index ? 4 : Math.round((high-low)/interval);
     for (let j=0;j<=steps;j++) {
       const val = low + (high-low)*j/steps;
       if (!index && steps>6 && j%2===0 && j!==0 && j!==steps) continue;
@@ -147,6 +151,8 @@
     }).observe(root);
   }
   if (reduced.matches) clock.advance(clock.sample().duration / clock.sample().speed);
+  // Slider changes replace the paired run at the current timestamp.
+  lab?.subscribe(() => draw(0,true));
   draw(0,true);schedule();
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(() => draw(0,true));

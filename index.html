@@ -4,38 +4,50 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#020305">
   <title>MagSpin · Magnus-effect Wind Turbine</title>
-  <meta name="description" content="MagSpin — Catch the breeze. Power the city. Team story and interactive rotor head model.">
+  <meta name="description" content="Explore MagSpin’s vertical-axis wind turbine, compare simulated net energy and discover proposed wind energy pilots for schools and public spaces.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/css/auroalis.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/project.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/studio.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/replay.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/chapters.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/night.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/background.css?v=1.16.0">
-  <link rel="stylesheet" href="./assets/css/product.css?v=1.16.0">
-  <script defer src="./assets/js/chapters.js?v=1.16.0"></script>
-  <script defer src="./assets/js/simulation-data.js?v=1.16.0"></script>
-  <script defer src="./assets/js/replay.js?v=1.16.0"></script>
-  <script defer src="./assets/js/simulation-timeline.js?v=1.16.0"></script>
-  <script defer src="./assets/js/aurora.js?v=1.16.0"></script>
-  <script defer src="./assets/js/hero.js?v=1.16.0"></script>
-  <script defer src="./assets/js/three-support.js?v=1.16.0"></script>
-  <script defer src="./assets/js/airflow.js?v=1.16.0"></script>
-  <script defer src="./assets/js/motion-trace.js?v=1.16.0"></script>
-  <script defer src="./assets/js/wind-volume.js?v=1.16.0"></script>
-  <script defer src="./assets/js/studio-view.js?v=1.16.0"></script>
-  <script defer src="./assets/js/model.js?v=1.16.0"></script>
+  <link rel="stylesheet" href="./assets/css/auroalis.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/project.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/studio.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/replay.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/chapters.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/night.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/background.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/product.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/advantage.css?v=1.25.0">
+  <link rel="stylesheet" href="./assets/css/applications.css?v=1.25.0">
+  <script defer src="./assets/js/chapters.js?v=1.25.0"></script>
+  <script defer src="./assets/js/simulation-data.js?v=1.25.0"></script>
+  <script defer src="./assets/js/replay.js?v=1.25.0"></script>
+  <script defer src="./assets/js/simulation-timeline.js?v=1.25.0"></script>
+  <script defer src="./assets/js/aurora.js?v=1.25.0"></script>
+  <script defer src="./assets/js/hero.js?v=1.25.0"></script>
+  <script defer src="./assets/js/three-support.js?v=1.25.0"></script>
+  <script defer src="./assets/js/airflow.js?v=1.25.0"></script>
+  <script defer src="./assets/js/motion-trace.js?v=1.25.0"></script>
+  <script defer src="./assets/js/wind-volume.js?v=1.25.0"></script>
+  <script defer src="./assets/js/studio-view.js?v=1.25.0"></script>
+  <script defer src="./assets/js/model.js?v=1.25.0"></script>
 </head>
 <body class="home-page font-sans antialiased">
   <a class="skip" href="#story">Skip to our story</a>
   <header class="site-header">
     <div class="topbar">
-      <a class="wordmark" href="#top" aria-label="MagSpin home">MagSpin</a>
+      <a class="wordmark" href="#top" aria-label="MagSpin home" lang="en">
+        <span class="hero-emblem" aria-hidden="true"></span>MagSpin
+      </a>
       <nav class="toplinks" aria-label="Main navigation">
         <a href="#background">Background</a>
         <a href="#product">Product</a>
+        <a href="#advantage">Advantage</a>
         <a href="#model">Research</a>
+        <details class="solutions-nav">
+          <summary>Solutions</summary>
+          <div>
+            <a href="#applications">Applications</a>
+            <a href="#business">Business Model</a>
+          </div>
+        </details>
         <a href="#story">Story</a>
         <a href="#team">Team</a>
         <a href="#contact">Contact</a>
@@ -53,7 +65,19 @@
               <span class="hero-emblem" aria-hidden="true"></span>MagSpin
             </a>
             <nav class="toplinks" aria-label="Main navigation">
-              <a href="#background" lang="en">Background</a><a href="#product" lang="en">Product</a><a href="#model" lang="en">Research</a><a href="#story" lang="en">Story</a><a href="#brand" lang="en">Brand</a>
+              <a href="#background">Background</a>
+              <a href="#product">Product</a>
+              <a href="#advantage">Advantage</a>
+              <a href="#model">Research</a>
+              <details class="solutions-nav">
+                <summary>Solutions</summary>
+                <div>
+                  <a href="#applications">Applications</a>
+                  <a href="#business">Business Model</a>
+                </div>
+              </details>
+              <a href="#story">Story</a>
+              <a href="#brand">Brand</a>
             </nav>
           </header>
           <div class="hero-words mt-auto grid grid-cols-1 md:grid-cols-[2fr_1fr]">
@@ -88,7 +112,8 @@
         <div class="city-text">
           <h2 id="background-title">Wind in the <em>city.</em></h2>
           <p>In September 2023, the <a href="https://www.nyc.gov/assets/climate/downloads/pdfs/PowerUp_ResearchandFindings-Memo_In-City-Wind.pdf#page=8" target="_blank" rel="noopener"><em>PowerUp NYC study</em></a> estimated that wind turbines on all eligible high-rise rooftops in New York City could generate 53–299 GWh a year, about <span class="city-share">0.10–0.57%</span> of the electricity the city uses in a typical year.</p>
-          <p>MagSpin adjusts the torque of its three motors to capture changing winds. In experiments, it outperformed all conventional turbines under the same conditions, delivering <strong>1.58 times more net energy</strong> overall. It also performs better in low-wind conditions, which means turbines can be installed closer to the ground, greatly <strong>reducing installation and maintenance costs</strong>.</p>
+          <p>At street level, buildings can slow the wind and change its direction. How can we capture that breeze in a schoolyard or courtyard with little room for a tower?</p>
+          <p class="city-mission">Our mission is to turn overlooked urban wind into affordable clean energy, right where people live and learn.</p>
         </div>
       </div>
     </section>
@@ -97,12 +122,56 @@
       <div class="product-layout">
         <div class="product-copy">
           <h2 id="product-name">Mag<em>Spin</em></h2>
-          <p>Three cylinders surround the curved blades on a vertical shaft. Upper and lower arms hold the cylinders evenly spaced around the rotor.</p>
-          <p>Each cylinder has its own motor. As the cylinders spin, the wind creates lift that helps turn the entire rotor and drive the generator below.</p>
+          <p class="principle">Design for reality.</p>
+          <p>MagSpin’s compact rotor turns on a vertical shaft, so it can catch wind from any direction. It needs no tall tower or steering mechanism.</p>
+          <p>Three motor-driven cylinders surround a central helical rotor. Wind pushes the curved blades and creates lift on the spinning cylinders. Both forces help drive the generator below.</p>
         </div>
         <video autoplay muted loop playsinline preload="auto" width="1160" height="960"
                poster="./assets/videos/magspin-product.webp" src="./assets/videos/magspin-product.webm"
                aria-label="MagSpin prototype rotating around its vertical shaft"></video>
+      </div>
+    </section>
+
+    <section id="advantage" aria-labelledby="advantage-title">
+      <div class="advantage-layout">
+        <header class="advantage-heading">
+          <h2 id="advantage-title">The MagSpin <em>advantage.</em></h2>
+          <p class="principle">Make every watt count.</p>
+        </header>
+        <div class="advantage-row">
+          <p>As wind passes a spinning cylinder, the <strong>Magnus effect</strong> creates lift at right angles to the airflow. By controlling how each cylinder spins, we can use that lift to help turn the shaft.</p>
+          <div class="advantage-images">
+            <a class="advantage-flow" href="https://www.grc.nasa.gov/www/k-12/airplane/cyl.html" target="_blank" rel="noopener" title="NASA Glenn · Lift of a Rotating Cylinder">
+              <img src="./assets/advantage/lift.svg" alt="Wind and lift around a spinning cylinder. Read NASA Glenn’s explanation." width="600" height="340">
+            </a>
+            <a class="advantage-paper" href="https://mdpi-res.com/d_attachment/applsci/applsci-12-01884/article_deploy/applsci-12-01884.pdf#page=2" target="_blank" rel="noopener" title="Open the paper at Figure 1 · Lukin et al., Applied Sciences (2022) · Detail of Fig. 1a, CC BY 4.0">
+              <span class="paper-citation"><span>Applied Sciences</span><cite>Small Magnus Wind Turbine: Modeling Approaches</cite><small>Lukin et al. · 2022</small></span>
+              <span class="paper-figure"><img src="./assets/advantage/lukin-figure-1.png" alt="Figure 1a, a two-cylinder research turbine" width="4002" height="1588" loading="lazy"></span>
+            </a>
+          </div>
+        </div>
+        <div class="advantage-row">
+          <p>Spinning the cylinders takes energy. We used <strong>reinforcement learning</strong> to train a controller to adjust each motor’s torque as the wind changes. Its goal is to maximize net energy after subtracting the electricity the motors use.</p>
+          <div class="advantage-images">
+            <a class="advantage-policy" href="https://www.mathworks.com/help/reinforcement-learning/ug/create-agents-for-reinforcement-learning.html" target="_blank" rel="noopener" title="MathWorks · How reinforcement learning agents work">
+              <img src="./assets/advantage/policy.svg" alt="MagSpin’s neural network maps six inputs through eight hidden units to one torque command per motor." width="600" height="340">
+            </a>
+            <a class="advantage-rotor" href="./simulator.html" target="_blank" rel="noopener" title="Try the controller in our wind simulator">
+              <img src="./assets/plates/rotor-detail.webp" alt="The three independently controlled cylinders. Try MagSpin in the simulator." width="1280" height="1280">
+            </a>
+          </div>
+        </div>
+        <div class="advantage-row">
+          <p>We trained the controller for <strong>light, shifting winds</strong> to explore sites beyond high-rise rooftops. In courtyards with enough airflow, a lower mounting height could make the turbine easier to reach and reduce installation and maintenance costs.</p>
+          <div class="advantage-images">
+            <a class="advantage-chart" href="./assets/advantage/net-energy.svg" target="_blank" rel="noopener" title="Enlarge the net energy comparison from our 12 paired simulations">
+              <img src="./assets/advantage/net-energy.svg" alt="At a mean wind speed of 2.6 m/s, net energy was 1.00× with zero torque, 1.12× with rule-based control and 1.58× with RL control." width="600" height="340">
+            </a>
+            <a class="advantage-site" href="https://unsplash.com/photos/sunlight-streams-through-trees-in-urban-courtyard-garden-JbNGyPEIWSg" target="_blank" rel="noopener" title="Courtyard photograph by Eric Stoynov · Unsplash">
+              <img src="./assets/advantage/courtyard.jpg" alt="Sunlight through trees in a residential courtyard, a potential site for a low-mounted turbine" width="1200" height="720" loading="lazy">
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -113,6 +182,7 @@
             <div class="panel-inner in-layout" id="simulations">
               <div class="replay-head">
                 <h2 id="simulation-title">Research</h2>
+                <p class="principle">Prove it with data.</p>
                 <div class="run-wind" aria-label="Wind speed">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></svg>
                   <span id="run-wind">3.00 m/s</span>
@@ -154,6 +224,7 @@
                   <canvas id="model-canvas" aria-label="Interactive 3D rotor head. Drag to rotate, use the left and right arrow keys to turn, and plus or minus to zoom." tabindex="-1"></canvas>
                   <div id="scan-beam" aria-hidden="true" hidden></div>
                 </div>
+                <p class="simulation-invite">Welcome! <a href="./simulator.html" target="_blank" rel="noopener" aria-label="Click here to open the MagSpin wind simulator in a new window">Click here</a> to try MagSpin in simulation.</p>
                 <noscript>Enable JavaScript to play the simulation.</noscript>
               </div>
               <div class="run-charts" role="group" aria-label="Synchronized simulation charts">
@@ -169,7 +240,7 @@
                     <figcaption><span>Motor 1 torque</span><span class="run-value"><b id="t1-value">0.000</b> N·m</span></figcaption>
                     <canvas id="plot-t1" role="img" aria-label="Motor 1 torque over 100 seconds"></canvas>
                   </figure>
-                  <p class="simulation-copy">Our turbine uses the <strong>Magnus effect</strong> to generate lift. In our MATLAB and Simulink model, we used <strong>reinforcement learning</strong> to train a controller to adjust torque across all three motors. We aim to <strong>deploy the best-performing policy on the turbine</strong>.</p>
+                  <p class="simulation-copy">In <strong>MATLAB and Simulink</strong>, we tested the same turbine with <strong>reinforcement learning</strong> and with <strong>zero motor torque</strong>.</p>
                   <figure class="run-chart">
                     <figcaption><span>Motor 2 torque</span><span class="run-value"><b id="t2-value">0.000</b> N·m</span></figcaption>
                     <canvas id="plot-t2" role="img" aria-label="Motor 2 torque over 100 seconds"></canvas>
@@ -184,6 +255,103 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="applications" aria-labelledby="applications-title">
+      <div class="applications-layout">
+        <h2 id="applications-title">A city powered by <em>its own breeze.</em></h2>
+        <div class="application-pair">
+          <article>
+            <header>
+              <img src="./assets/applications/campus.jpg" width="1440" height="988" loading="lazy" alt="Students walking and cycling along a tree-lined campus path">
+              <h3>Education &amp; Research</h3>
+              <p>Learn from every breeze.</p>
+            </header>
+            <ul class="use-list">
+              <li><svg aria-hidden="true"><use href="./assets/applications/icons.svg#experiment"/></svg>
+                <span><strong>Wind experiments</strong>Measure how wind speed affects generator output.</span></li>
+              <li><svg aria-hidden="true"><use href="./assets/applications/icons.svg#controls"/></svg>
+                <span><strong>AI in the classroom</strong>Test a student-designed controller against our trained model.</span></li>
+              <li><svg aria-hidden="true"><use href="./assets/applications/icons.svg#campus"/></svg>
+                <span><strong>Campus energy</strong>Track the electricity left after powering the motors.</span></li>
+            </ul>
+          </article>
+          <article>
+            <header>
+              <img src="./assets/applications/courtyard.jpg" width="1440" height="1316" loading="lazy" alt="An open plaza between glass office buildings in Shanghai">
+              <h3>Commercial &amp; Public Spaces</h3>
+              <p>Make sustainability visible.</p>
+            </header>
+            <ul class="use-list">
+              <li><svg aria-hidden="true"><use href="./assets/applications/icons.svg#buildings"/></svg>
+                <span><strong>On-site generation</strong>Turn wind in open parks and plazas into local power.</span></li>
+              <li><svg aria-hidden="true"><use href="./assets/applications/icons.svg#screen"/></svg>
+                <span><strong>Public displays</strong>Show visitors how power output changes with each gust.</span></li>
+              <li><svg aria-hidden="true"><use href="./assets/applications/icons.svg#report"/></svg>
+                <span><strong>ESG reporting</strong>Use measured generation data in sustainability reports.</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="application-foot">
+          <p class="principle">Every installation starts with a wind assessment.</p>
+          <a class="solution-link" href="#business">Explore packages <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="business" aria-labelledby="business-title">
+      <div class="business-layout">
+        <header>
+          <h2 id="business-title">From pilot to <em>scale.</em></h2>
+          <a class="solution-link" href="#contact">Request a wind assessment <span aria-hidden="true">↘</span></a>
+        </header>
+        <h3>Proposed pricing <span>RMB per package</span></h3>
+        <dl class="package-list">
+          <div>
+            <dt><svg aria-hidden="true"><use href="./assets/applications/packages.svg#pilot"/></svg>School Pilot</dt>
+            <dd>¥25,000</dd>
+            <dd>90-day campus trial</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="./assets/applications/packages.svg#school"/></svg>School Standard</dt>
+            <dd>¥65,000</dd>
+            <dd>Teaching system with course materials</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="./assets/applications/packages.svg#starter"/></svg>Display Starter</dt>
+            <dd>¥100,000</dd>
+            <dd>Turbine with a public energy display</dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true"><use href="./assets/applications/packages.svg#signature"/></svg>Display Signature</dt>
+            <dd>¥135,000</dd>
+            <dd>Flagship installation for public spaces</dd>
+          </div>
+        </dl>
+        <h3>School pilot plan</h3>
+        <ol class="pilot-plan">
+          <li>
+            <svg aria-hidden="true"><use href="./assets/applications/icons.svg#wind"/></svg>
+            <h4>Wind assessment</h4>
+            <p>Check airflow and obstructions at no cost. Only suitable sites move forward.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="./assets/applications/icons.svg#campus"/></svg>
+            <h4>Paid pilot</h4>
+            <p>Start with 2–3 schools and train teachers to run experiments with the turbine.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="./assets/applications/icons.svg#calendar"/></svg>
+            <h4>90-day validation</h4>
+            <p>Log wind speed and calculate net energy from generator output and motor use.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="./assets/applications/icons.svg#network"/></svg>
+            <h4>Scale up</h4>
+            <p>Use the results to guide permanent installations and assess nearby schools.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -206,7 +374,6 @@
         <div class="panel-inner">
           <div class="team-heading">
             <div><h2 id="team-title" lang="en">Four executives,<br><em>one complete skill set.</em></h2></div>
-            <p class="team-lead" lang="en">From idea to product, we cover every step of the journey</p>
           </div>
           <div class="team-grid" lang="en">
             <article class="team-member" aria-labelledby="brookey-name">
@@ -261,14 +428,9 @@
           </svg>
           <ul class="contact-grid" role="list">
             <li>
-              <h3>Brookey Wu</h3>
+              <h3>MagSpin</h3>
               <a href="mailto:3968726113@qq.com"><svg aria-hidden="true"><use href="#contact-email"/></svg>3968726113@qq.com</a>
               <a href="tel:18218635940"><svg aria-hidden="true"><use href="#contact-phone"/></svg>18218635940</a>
-            </li>
-            <li>
-              <h3>Lucas Liang</h3>
-              <a href="mailto:lst20101025@gmail.com"><svg aria-hidden="true"><use href="#contact-email"/></svg>lst20101025@gmail.com</a>
-              <a href="tel:18029201053"><svg aria-hidden="true"><use href="#contact-phone"/></svg>18029201053</a>
             </li>
           </ul>
         </div>

@@ -1,6 +1,7 @@
 /* Urban wind chapter */
 #background {
-  position:relative;isolation:isolate;overflow:hidden;height:var(--screen);
+  position:relative;isolation:isolate;overflow:hidden;min-height:var(--screen);
+  padding-block:clamp(22px,4vh,56px);box-sizing:border-box;
   background:radial-gradient(ellipse at 10% 80%,#17254a,transparent 68%),#060815;
   color:#fafbf8;display:grid;place-items:center;
 }
@@ -39,7 +40,12 @@
 }
 .city-text a em {font-style:italic}
 .city-text a:is(:hover,:focus-visible) {color:white;text-decoration-color:currentColor}
-.city-text strong {font-weight:760;font-size:1.16em;line-height:1.25;color:white}
+#background .city-mission {
+  margin-top:clamp(18px,3.2vh,40px);padding-top:clamp(17px,3vh,36px);
+  border-top:1px solid #dbefdf52;color:#dbefdf;text-wrap:balance;
+  font:italic 400 clamp(22px,min(2.22vw,3.85vh),43px)/1.17 var(--serif);
+  letter-spacing:-.024em;
+}
 @media(max-width:1100px) {
   .city-layout {grid-template-columns:1fr 1fr;gap:3.5vw;width:94%}
   .city-photos {height:min(54vw,70vh)}

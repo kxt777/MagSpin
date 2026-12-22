@@ -10,12 +10,8 @@
 html,.home-page,.home-page .paper-wrap,.home-page .content-panel {background:var(--page);color:var(--ink)}
 ::selection {background:#b2d8ff;color:#070c12}
 .home-page a:focus-visible {outline-color:#99c7ff}
-.home-page .site-header:not([data-page=model],[data-page=product]) {
+.home-page .site-header:not([data-page=model],[data-page=product],[data-page=advantage],[data-page=applications]) {
   background:#020305;color:#fff;box-shadow:0 1px 0 #ffffff1c;
-}
-.home-page .site-header .wordmark {
-  font:780 italic clamp(21px,1.85vw,35px)/1 var(--sans);
-  letter-spacing:-.055em;text-transform:uppercase;padding:0;
 }
 .site-header .toplinks a,.footer-row>a:last-child {
   font:630 clamp(11px,.88vw,14px)/1.3 var(--sans);text-transform:uppercase;letter-spacing:.065em;
@@ -34,17 +30,11 @@ html,.home-page,.home-page .paper-wrap,.home-page .content-panel {background:var
 /* Blend the aurora with the full-bleed background, without a bounded overlay. */
 #hero-canvas {z-index:-2;opacity:.65}
 #top .hero-inner {height:100%;min-height:0;max-width:1200px}
-#top .wordmark {display:inline-flex;align-items:center;gap:.24em}
-/* Subtract the white paper and crop out the lettering below the emblem. */
+.topbar .wordmark {display:inline-flex;align-items:center;gap:.24em;flex:none;padding:0}
+/* Both navigation bars use the same transparent mark in their text color. */
 .hero-emblem {
-  flex:none;width:1.53em;height:1.04em;transform:translateY(-.09em);
-  background:currentColor;
-  mask-image:linear-gradient(white,white),url("../brand/magspin-logo.webp");
-  mask-mode:alpha,luminance;
-  mask-size:100% 100%,166% auto;
-  mask-position:center,50% 33%;
-  mask-repeat:no-repeat;
-  mask-composite:subtract;
+  flex:none;height:1em;aspect-ratio:721 / 500;transform:translateY(-.09em);
+  background:currentColor;mask:url("../brand/magspin-emblem.svg") center / contain no-repeat;
 }
 #top .hero-words {padding-bottom:clamp(38px,7vh,84px)}
 #top .hero-words h1 {font-size:min(7.7vw,106px)}
@@ -75,9 +65,7 @@ html,.home-page,.home-page .paper-wrap,.home-page .content-panel {background:var
 #team .team-heading h2 {font-size:clamp(24px,min(3.1vw,4.6vh),60px);line-height:1.05}
 #team .team-heading h2 em,#contact em {font-style:normal;font-weight:inherit;color:#a8b4c1}
 #team .team-member {background:#0b0f14;border:1px solid #242c35;border-radius:2px;box-shadow:none}
-#team .team-portrait {background:#c4c9ce;border-color:#454f59}
-.team-portrait img {filter:saturate(.64) contrast(1.06);mix-blend-mode:multiply}
-.team-portrait::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05091173,transparent 40%);pointer-events:none}
+#team .team-portrait {border-color:#242c35}
 .team-role {background:#060c14de;border:0;border-radius:1px;color:#fff}
 .team-position {color:#b1c2d4}
 #team .team-info h3,.contact-grid h3 {font-family:var(--sans);font-weight:590;letter-spacing:-.035em}
@@ -89,8 +77,6 @@ html,.home-page,.home-page .paper-wrap,.home-page .content-panel {background:var
 #contact .contact-panel {background:radial-gradient(ellipse at 80% 0%,#142130,#030508 68%)}
 #contact .contact-panel::before {filter:grayscale(1) brightness(1.4);opacity:.65}
 #contact .footer-panel {background:#020305}
-.contact-grid li {background:#ffffff03;border:1px solid #ffffff29;border-radius:2px}
-.contact-grid h3 {border-color:#ffffff29}
 .contact-grid a,.contact-grid svg {color:#c3d1e0}
 .contact-grid a:hover {color:#fff}
 @media(max-height:630px) and (min-width:768px) {

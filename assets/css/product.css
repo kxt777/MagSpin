@@ -9,7 +9,7 @@
   align-items:center;
 }
 #product-name {
-  margin:0 0 .27em -.035em;white-space:nowrap;
+  margin:0 0 .1em -.035em;white-space:nowrap;
   font:420 min(10.4vw,18vh,198px)/1 var(--serif);letter-spacing:-.075em;
 }
 #product-name em {color:#087363;font-weight:400;font-style:italic}
@@ -19,6 +19,7 @@
   text-wrap:pretty;
 }
 .product-copy p+p {margin-top:1em}
+.product-copy .principle+p {margin-top:clamp(20px,4vh,48px)}
 .product-layout video {
   display:block;width:100%;height:auto;max-height:calc(var(--screen) - 12vh);
   object-fit:contain;
